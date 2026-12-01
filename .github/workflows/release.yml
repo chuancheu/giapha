@@ -1,0 +1,54 @@
+name: Release (Windows .exe)
+
+# Đẩy tag dạng v0.7.0 lên GitHub -> tự build giapha.exe và đính kèm vào Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kiểm tra tag khớp với phiên bản trong mã
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          sys.path.insert(0, "src")
+          import giapha
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+          if tag != giapha.__version__:
+              sys.exit(f"Tag {tag} không khớp giapha.__version__ = {giapha.__version__}")
+          PY
+      - name: Cài đặt
+        run: python -m pip install ".[dev]" pyinstaller
+      - name: Chạy test
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m pytest -q
+      - name: Đóng gói bằng PyInstaller
+        run: >
+          python -m PyInstaller --noconfirm --clean --windowed --name giapha
+          --paths src
+          --icon src\giapha\assets\app_icon.ico
+          --add-data "src\giapha\assets;giapha\assets"
+          run.py
+      - name: Thêm thông tin tác giả và nén zip
+        shell: pwsh
+        run: |
+          Copy-Item TAC_GIA.txt dist\giapha\TAC_GIA.txt
+          Copy-Item LICENSE dist\giapha\LICENSE
+          Compress-Archive -Path dist\giapha -DestinationPath "giapha-${{ github.ref_name }}-windows.zip"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: giapha-${{ github.ref_name }}-windows.zip
+          generate_release_notes: true

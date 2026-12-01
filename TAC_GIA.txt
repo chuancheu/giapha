@@ -1,0 +1,18 @@
+PHẦN MỀM TẠO LẬP GIA PHẢ  /  FAMILY TREE BUILDER  /  家谱创建软件
+================================================================
+
+PHẦN MỀM PHÂN PHỐI HOÀN TOÀN MIỄN PHÍ. Không bán, không thu phí, không quảng cáo.
+Distributed completely FREE of charge. 本软件完全免费发布。
+
+Tác giả / Author / 作者 : Phan Huỳnh Long
+Liên hệ / Contact / 联系方式 :
+  TikTok / YouTube / Telegram : kudenkudo
+  Facebook                    : chuancheu
+
+Giấy phép / License / 许可证 : PolyForm Noncommercial 1.0.0 - chỉ phi thương mại, không được bán / noncommercial only, no resale / 仅限非商业，禁止转售 (xem tệp LICENSE / see LICENSE)
+Mã nguồn / Source: https://github.com/chuancheu/giapha
+
+Quyền riêng tư: dữ liệu gia phả nằm trên máy bạn và được mã hóa bằng key của phả hệ.
+Phần mềm không yêu cầu số điện thoại, Zalo hay tài khoản nào.
+Privacy: your data stays on your computer, encrypted with the tree key. No phone number, Zalo or account is required.
+隐私：数据保存在您的电脑上，并用家谱密钥加密。无需手机号、Zalo 或任何账号。

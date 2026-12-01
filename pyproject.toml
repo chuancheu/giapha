@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "giapha"
+version = "0.8.0"
+description = "Phần mềm tạo lập gia phả: local-first, mã hóa đầu cuối, nhiều người cùng sửa bằng một key (Family tree builder / 家谱创建软件)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Phan Huỳnh Long" }]
+keywords = ["genealogy", "family-tree", "gia-pha", "pyside6", "local-first", "end-to-end-encryption"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: Other/Proprietary License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Natural Language :: Vietnamese",
+    "Natural Language :: English",
+    "Natural Language :: Chinese (Simplified)",
+    "Topic :: Sociology :: Genealogy",
+]
+dependencies = ["cryptography>=42"]
+
+[project.urls]
+Homepage = "https://github.com/chuancheu/giapha"
+Issues = "https://github.com/chuancheu/giapha/issues"
+Changelog = "https://github.com/chuancheu/giapha/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+gui = ["PySide6-Essentials>=6.6"]
+dev = ["pytest>=8", "PySide6-Essentials>=6.6", "pillow"]
+
+[project.gui-scripts]
+giapha = "giapha.ui.app:main"
+
+[project.scripts]
+giapha-server = "giapha.server.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+giapha = ["assets/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

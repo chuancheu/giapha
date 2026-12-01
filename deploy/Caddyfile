@@ -1,0 +1,7 @@
+# Thay may-chu-gia-pha.example bằng tên miền của bạn. Caddy tự lấy và gia hạn chứng chỉ HTTPS.
+may-chu-gia-pha.example {
+    request_body {
+        max_size 9MB
+    }
+    reverse_proxy 127.0.0.1:8787
+}

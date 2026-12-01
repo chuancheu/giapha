@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.build-venv/
+
+# PyInstaller
+*.spec.bak
+
+# Dữ liệu gia phả của người dùng: KHÔNG bao giờ đưa lên GitHub (chứa key)
+*.gpa
+*.gpsync
+giapha-relay.db*
+relay.db*
+
+# Ngoại lệ: tệp mẫu do examples/make_sample.py tạo ra không cần commit, nhưng cho phép nếu cố ý
+!examples/*.gpa
+
+# IDE / hệ điều hành
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

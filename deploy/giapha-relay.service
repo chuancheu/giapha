@@ -1,0 +1,17 @@
+# /etc/systemd/system/giapha-relay.service  (sudo systemctl enable --now giapha-relay)
+[Unit]
+Description=giapha relay server
+After=network.target
+
+[Service]
+User=giapha
+WorkingDirectory=/opt/giapha
+Environment=PYTHONPATH=/opt/giapha/src
+ExecStart=/usr/bin/python3 -m giapha.server --host 127.0.0.1 --port 8787 --db /var/lib/giapha/relay.db --trust-proxy
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/giapha
+
+[Install]
+WantedBy=multi-user.target
