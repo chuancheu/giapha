@@ -79,11 +79,18 @@ def test_language_codes_are_normalized():
 
 
 def probe(lang: str) -> dict:
-    env = {**os.environ, "GIAPHA_LANG": lang, "QT_QPA_PLATFORM": "offscreen", "PYTHONIOENCODING": "utf-8"}
-    out = subprocess.run([sys.executable, "-I", str(ROOT / "tests/_i18n_probe.py")], env=env, capture_output=True,
-                         text=True, timeout=120, cwd=ROOT)
+    env = {**os.environ, "GIAPHA_LANG": lang, "QT_QPA_PLATFORM": "offscreen"}
+    out = subprocess.run(
+        [sys.executable, "-I", "-X", "utf8", str(ROOT / "tests/_i18n_probe.py")],
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        timeout=120,
+        cwd=ROOT,
+    )
     assert out.returncode == 0, out.stderr[-1500:]
-    return json.loads(out.stdout.strip().splitlines()[-1])
+    return json.loads(out.stdout)
 
 
 ALLOWED_VIET = {"Ngôn ngữ / Language / 语言", "Tiếng Việt"}
