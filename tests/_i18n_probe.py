@@ -6,9 +6,9 @@ import tempfile
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+sys.stdout.reconfigure(encoding="utf-8")
 
 from PySide6.QtWidgets import QApplication, QCheckBox, QDialog, QGroupBox, QLabel, QMessageBox, QPushButton, QWidget  # noqa: E402
-
 app = QApplication([])
 from PySide6.QtGui import QAction  # noqa: E402
 from giapha.core.validate import check, missing_ancestors  # noqa: E402
