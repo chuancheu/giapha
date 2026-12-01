@@ -1,3 +1,6 @@
+import gc
+import os
+import sys
 import pytest
 
 from giapha.core import TreeStore
@@ -26,3 +29,18 @@ def sync(a: TreeStore, b: TreeStore) -> None:
 @pytest.fixture
 def fake_clock():
     return FakeClock
+
+
+@pytest.fixture(scope="session", autouse=True)
+def cleanup_qt_objects():
+    """Dọn dẹp các đối tượng Qt đúng thứ tự trước khi tiến trình Python kết thúc."""
+    yield
+    gc.collect()
+
+
+def pytest_sessionfinish(session, exitstatus):
+    """Thoát an toàn sau khi toàn bộ test chạy xong để tránh lỗi Segmentation fault của Qt."""
+    if exitstatus == 0:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(0)
