@@ -12,7 +12,6 @@ import pytest
 import giapha
 from giapha import i18n
 from giapha.locales import en, zh
-sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 VIET = re.compile(r"[ăâđêôơưàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", re.I)
 PLACEHOLDER = re.compile(r"\{[^{}]*\}")
